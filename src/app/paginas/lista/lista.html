@@ -1,0 +1,13 @@
+@if (api.recurso.isLoading()) {
+  <p>Cargando personajes</p>
+} @else if (api.recurso.error()) {
+  <p>No se pudo cargar</p>
+} @else {
+  <section>
+    @for (personaje of api.personajes(); track personaje.id) {
+      <app-tarjeta-personaje [personaje]="personaje"></app-tarjeta-personaje>
+    } @empty {
+      <p>No encontramos prendas con esos filtros</p>
+    }
+  </section>
+}
