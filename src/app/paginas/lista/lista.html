@@ -1,13 +1,45 @@
-@if (api.recurso.isLoading()) {
-  <p>Cargando personajes</p>
-} @else if (api.recurso.error()) {
+<!-- Filtros por estado -->
+<nav class="estados" aria-label="Filtrar por estado">
+  <a
+    routerLink="."
+    [queryParams]="{ estado: null, pagina: null }"
+    queryParamsHandling="merge"
+    [class.activa]="!estado()"
+  >
+    Todos
+  </a>
+
+  @for (e of estados; track e.valor) {
+    <a
+      routerLink="."
+      [queryParams]="{ estado: e.valor, pagina: null }"
+      queryParamsHandling="merge"
+      [class.activa]="estado() === e.valor"
+      >{{ e.texto }}</a
+    >
+  }
+</nav>
+
+<!-- Lista con sus estados -->
+
+@if (recurso.isLoading()) {
+  <p>Cargando personajes...</p>
+} @else if (recurso.error()) {
   <p>No se pudo cargar</p>
 } @else {
   <section>
-    @for (personaje of api.personajes(); track personaje.id) {
+    @for (personaje of personajes(); track personaje.id) {
       <app-tarjeta-personaje [personaje]="personaje"></app-tarjeta-personaje>
     } @empty {
-      <p>No encontramos prendas con esos filtros</p>
+      <p>No encontramos personaje</p>
     }
   </section>
 }
+
+<!-- Paginación -->
+
+<nav class="paginacion" aria-label="Paginación">
+  <button [disabled]="!hayAnterior()" (click)="irAPagina(numeroPagina() - 1)">← Anterior</button>
+  <span>Página {{ numeroPagina() }}</span>
+  <button [disabled]="!haySiguiente()" (click)="irAPagina(numeroPagina() + 1)">Siguiente →</button>
+</nav>
