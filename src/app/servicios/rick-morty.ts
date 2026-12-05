@@ -11,6 +11,10 @@ export class RickMorty {
   );
   personajes = computed(() => (this.recurso.value()?.results ?? []).map((p) => this.convertir(p)));
 
+  buscar(id: number) {
+    return this.personajes().find((p) => p.id === id);
+  }
+
   siguiente() {
     this.pagina.update((actual) => actual + 1);
   }
