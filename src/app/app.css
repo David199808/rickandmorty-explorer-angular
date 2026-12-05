@@ -1,0 +1,16 @@
+.cabecera {
+  padding: 20px 16px;
+  text-align: center;
+  background: #12232e;
+}
+.cabecera a {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: #97ce4c;
+}
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}

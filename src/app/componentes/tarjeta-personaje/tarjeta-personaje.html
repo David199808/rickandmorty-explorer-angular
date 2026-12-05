@@ -1,8 +1,15 @@
-<article>
-  <a [routerLink]="['/personaje', personaje().id]">
-    <img [ngSrc]="personaje().imagen" [alt]="personaje().nombre" width="300" height="300" />
-  </a>
-  <h2>{{ personaje().nombre }}</h2>
-  <p>{{ personaje().estado }} - {{ personaje().especie }} - {{ personaje().genero }}</p>
-  <h3>{{ personaje().locacion }}</h3>
-</article>
+<a [routerLink]="['/personaje', personaje().id]" class="tarjeta">
+  <img [src]="personaje().imagen" [alt]="personaje().nombre" />
+  <div class="info">
+    <h2>{{ personaje().nombre }}</h2>
+    <p>
+      <span
+        class="punto"
+        [class.vivo]="personaje().estado === 'Alive'"
+        [class.muerto]="personaje().estado === 'Dead'"
+      ></span>
+      {{ personaje().estado }} · {{ personaje().especie }}
+    </p>
+    <p class="lugar">{{ personaje().locacion }}</p>
+  </div>
+</a>
