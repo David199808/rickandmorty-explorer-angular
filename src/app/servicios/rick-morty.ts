@@ -1,26 +1,15 @@
-import { httpResource } from '@angular/common/http';
-import { computed, Service, signal } from '@angular/core';
-import { PersonajeApi, RespuestaApi } from '../modelos/personaje-api';
+import { Service } from '@angular/core';
+import { PersonajeApi } from '../modelos/personaje-api';
 import { Personaje } from '../modelos/personaje';
 
 @Service()
 export class RickMorty {
-  pagina = signal(1);
-  recurso = httpResource<RespuestaApi>(
-    () => 'https://rickandmortyapi.com/api/character?page=' + this.pagina(),
-  );
-  personajes = computed(() => (this.recurso.value()?.results ?? []).map((p) => this.convertir(p)));
-
-  buscar(id: number) {
-    return this.personajes().find((p) => p.id === id);
-  }
-
-  siguiente() {
-    this.pagina.update((actual) => actual + 1);
-  }
-
-  anterior() {
-    this.pagina.update((actual) => actual - 1);
+  urlPersonajes(pagina: number, estado?: string): string {
+    let url = `https://rickandmortyapi.com/api/character?page=${pagina}`;
+    if (estado) {
+      url += `&status=${estado}`;
+    }
+    return url;
   }
 
   convertir(p: PersonajeApi): Personaje {
