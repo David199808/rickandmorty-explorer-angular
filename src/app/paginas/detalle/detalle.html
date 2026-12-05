@@ -1,1 +1,21 @@
-<p>detalle works!</p>
+@if (recurso.isLoading()) {
+  <p>Cargando...</p>
+} @else if (noExiste()) {
+  <p>personaje no encontrado</p>
+} @else if (recurso.error()) {
+  <p>No pudimos cargar el personaje</p>
+} @else if (personaje(); as caricatura) {
+  <article class="detalle">
+    <img [ngSrc]="caricatura.imagen" [alt]="caricatura.nombre" width="600" height="600" />
+
+    <h1>{{ caricatura.nombre }}</h1>
+    <p>{{ caricatura.estado }} - {{ caricatura.especie }} - {{ caricatura.genero }}</p>
+    <h2>{{ caricatura.locacion }}</h2>
+
+    <div class="info">
+      <a routerLink="/" class="volver">Volver </a>
+    </div>
+  </article>
+} @else {
+  <p>personaje no encontrado</p>
+}
