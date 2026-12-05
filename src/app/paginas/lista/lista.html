@@ -27,7 +27,7 @@
 } @else if (recurso.error()) {
   <p>No se pudo cargar</p>
 } @else {
-  <section>
+  <section class="personajes">
     @for (personaje of personajes(); track personaje.id) {
       <app-tarjeta-personaje [personaje]="personaje"></app-tarjeta-personaje>
     } @empty {

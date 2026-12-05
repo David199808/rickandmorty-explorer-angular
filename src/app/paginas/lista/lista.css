@@ -16,3 +16,43 @@
   align-items: center;
   margin: 16px 0;
 }
+
+.estados,
+.paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+  margin: 16px 0;
+}
+.estados a {
+  padding: 6px 14px;
+  border: 1px solid #97ce4c;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.estados a.activa {
+  background: #97ce4c;
+  color: #0f1923;
+}
+
+.personajes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.paginacion button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #97ce4c;
+  color: #0f1923;
+  font: inherit;
+  cursor: pointer;
+}
+.paginacion button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}

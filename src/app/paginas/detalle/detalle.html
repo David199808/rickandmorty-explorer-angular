@@ -6,14 +6,15 @@
   <p>No pudimos cargar el personaje</p>
 } @else if (personaje(); as caricatura) {
   <article class="detalle">
-    <img [ngSrc]="caricatura.imagen" [alt]="caricatura.nombre" width="600" height="600" />
-
-    <h1>{{ caricatura.nombre }}</h1>
-    <p>{{ caricatura.estado }} - {{ caricatura.especie }} - {{ caricatura.genero }}</p>
-    <h2>{{ caricatura.locacion }}</h2>
+    <img [ngSrc]="caricatura.imagen" [alt]="caricatura.nombre" width="600" height="600" priority />
 
     <div class="info">
-      <a routerLink="/" class="volver">Volver </a>
+      <a routerLink="/" class="volver">← Volver</a>
+      <h1>{{ caricatura.nombre }}</h1>
+      <p class="datos">
+        {{ caricatura.estado }} · {{ caricatura.especie }} · {{ caricatura.genero }}
+      </p>
+      <p class="lugar">📍 {{ caricatura.locacion }}</p>
     </div>
   </article>
 } @else {

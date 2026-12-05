@@ -1,10 +1,9 @@
 import { Component, input } from '@angular/core';
 import { Personaje } from '../../modelos/personaje';
 import { RouterLink } from '@angular/router';
-import { NgOptimizedImage } from '@angular/common';
 
 @Component({
-  imports: [RouterLink, NgOptimizedImage],
+  imports: [RouterLink],
   selector: 'app-tarjeta-personaje',
   styleUrl: './tarjeta-personaje.css',
   templateUrl: './tarjeta-personaje.html',

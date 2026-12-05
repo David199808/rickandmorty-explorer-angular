@@ -1,1 +1,16 @@
-/* You can add global styles to this file, and also import other style files */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #0f1923;
+  color: #e8f1f2;
+}
+
+a {
+  color: inherit;
+}

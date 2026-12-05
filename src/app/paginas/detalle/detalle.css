@@ -1,0 +1,44 @@
+.detalle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.detalle img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.volver {
+  text-decoration: none;
+  color: #97ce4c;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.datos,
+.lugar {
+  margin: 0;
+}
+
+.lugar {
+  opacity: 0.7;
+}
+
+@media (max-width: 700px) {
+  .detalle {
+    grid-template-columns: 1fr;
+  }
+}
