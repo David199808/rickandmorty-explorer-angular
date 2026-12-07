@@ -56,3 +56,16 @@
   opacity: 0.3;
   cursor: not-allowed;
 }
+
+.buscador {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 1rem;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #97ce4c;
+  background: #0f1923;
+  color: #fff;
+  font: inherit;
+}
