@@ -1,3 +1,10 @@
+<input
+  class="buscador"
+  type="search"
+  placeholder="Buscar personaje..."
+  aria-label="Buscar personaje por nombre"
+  [formField]="buscador.nombre"
+/>
 <!-- Filtros por estado -->
 <nav class="estados" aria-label="Filtrar por estado">
   <a
@@ -24,6 +31,8 @@
 
 @if (recurso.isLoading()) {
   <p>Cargando personajes...</p>
+} @else if (sinResultados()) {
+  <p class="mensaje">No encontramos personajes con ese nombre.</p>
 } @else if (recurso.error()) {
   <p>No se pudo cargar</p>
 } @else {
